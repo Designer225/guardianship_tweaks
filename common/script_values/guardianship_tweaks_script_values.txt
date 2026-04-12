@@ -1,0 +1,66 @@
+﻿
+## once-per-year retrieval; use global variables for fast retrieval (typically suffixed with _value)
+max_wards = { # max_wards
+	value = 2
+	if = {
+		limit = { has_game_rule = max_wards_three }
+		value = 3
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_four }
+		value = 4
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_five }
+		value = 5
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_six }
+		value = 6
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_seven }
+		value = 7
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_eight }
+		value = 8
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_nine }
+		value = 9
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_ten }
+		value = 10
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_fifteen }
+		value = 15
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_twenty }
+		value = 20
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_twenty_five }
+		value = 25
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_fifty }
+		value = 50
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_seventy_five }
+		value = 75
+	}
+	else_if = {
+		limit = { has_game_rule = max_wards_one_hundred }
+		value = 100
+	}
+}
+
+max_wards_minus_one = {
+	value = max_wards
+	subtract = 1
+}

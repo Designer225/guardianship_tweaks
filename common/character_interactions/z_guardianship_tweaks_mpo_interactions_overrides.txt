@@ -1,0 +1,1033 @@
+﻿
+### Commander Trait interaction for guardians
+# actor = guardian
+# recipient = ward/hostage
+# This has to be update every time a new Commander trait is added to the game, otherwise you won't be able to pass it down
+influence_child_commander_interaction = {
+	category = interaction_category_friendly
+	common_interaction = yes
+	interface_priority = 60
+	icon = child
+	ai_maybe = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+	can_send_despite_rejection = yes
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	pre_answer_maybe_key = ANSWER_MIGHT_SUCCEED
+	pre_answer_no_key = ANSWER_CANT_SUCCEED
+	pre_answer_yes_key = ANSWER_WILL_SUCCEED
+	pre_answer_maybe_breakdown_key = ANSWER_SUM_CHANCE
+
+	desc = influence_child_commander_interaction_desc
+
+	is_shown = { #any  ai ward/hostage
+		has_mpo_dlc_trigger = yes
+		scope:recipient = {
+			is_ai = yes
+			is_adult_age = no
+			OR = {
+				scope:actor = { has_relation_ward = scope:recipient }
+				is_hostage_of = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = { #be old enough to fight and don't have any commander traits yet
+			age >= 10
+			number_of_commander_traits <= 1
+			#checking all trait individually through the set scope in order to catch if all of your traits are either the same or opposite
+			trigger_if = {
+				limit = {
+					scope:actor = {
+						number_of_commander_traits > 0
+					}
+				}
+				custom_description = {
+					text = influence_child_commander_interaction_all_same_traits
+					switch = {
+						trigger = yes
+						scope:logistician = {
+							scope:recipient = { NOT = { has_trait = logistician } }
+						}
+						scope:military_engineer = {
+							scope:recipient = { NOT = { has_trait = military_engineer } }
+						}
+						scope:aggressive_attacker = {
+							scope:recipient = { NOT = { has_trait = aggressive_attacker } }
+						}
+						scope:unyielding_defender = {
+							scope:recipient = { NOT = { has_trait = unyielding_defender } }
+						}
+						scope:forder = {
+							scope:recipient = { NOT = { has_trait = forder } }
+						}
+						scope:flexible_leader = {
+							scope:recipient = { NOT = { has_trait = flexible_leader } }
+						}
+						scope:desert_warrior = {
+							scope:recipient = { NOT = { has_trait = desert_warrior } }
+						}
+						scope:jungle_stalker = {
+							scope:recipient = { NOT = { has_trait = jungle_stalker } }
+						}
+						scope:reaver = {
+							scope:recipient = { NOT = { has_trait = reaver } }
+						}
+						scope:reckless = {
+							scope:recipient = { NOT = { has_trait = reckless } }
+						}
+						scope:holy_warrior = {
+							scope:recipient = { NOT = { has_trait = holy_warrior } }
+						}
+						scope:open_terrain_expert = {
+							scope:recipient = { NOT = { has_trait = open_terrain_expert } }
+						}
+						scope:rough_terrain_expert = {
+							scope:recipient = { NOT = { has_trait = rough_terrain_expert } }
+						}
+						scope:forest_fighter = {
+							scope:recipient = { NOT = { has_trait = forest_fighter } }
+						}
+						scope:cautious_leader = {
+							scope:recipient = { NOT = { has_trait = cautious_leader } }
+						}
+						scope:organizer = {
+							scope:recipient = { NOT = { has_trait = organizer } }
+						}
+						scope:winter_soldier = {
+							scope:recipient = { NOT = { has_trait = winter_soldier } }
+						}
+					}
+				}
+			}
+			is_physically_able = yes
+		}
+		scope:actor = {
+			is_adult_age = yes
+			number_of_commander_traits >= 1
+			is_imprisoned = no
+			is_physically_able = yes
+		}
+	}
+
+	cooldown_against_recipient = { years = 3 }
+
+	can_send = {
+	}
+	#each option is shown if the actor has the corresponding trait and valid if recipient don't have it yet or don't have an opposite trait
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = logistician }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = logistician
+					trait:logistician = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = logistician
+		localization = trait_logistician
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = military_engineer }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = military_engineer
+					trait:military_engineer = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = military_engineer
+		localization = trait_military_engineer
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = aggressive_attacker }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = aggressive_attacker
+					trait:aggressive_attacker = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = aggressive_attacker
+		localization = trait_aggressive_attacker
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = unyielding_defender }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = unyielding_defender
+					trait:unyielding_defender = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = unyielding_defender
+		localization = trait_unyielding_defender
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = forder }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = forder
+					trait:forder = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = forder
+		localization = trait_forder
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = flexible_leader }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = flexible_leader
+					trait:flexible_leader = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = flexible_leader
+		localization = trait_flexible_leader
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = desert_warrior }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = desert_warrior
+					trait:desert_warrior = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = desert_warrior
+		localization = trait_desert_warrior
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = jungle_stalker }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = jungle_stalker
+					trait:jungle_stalker = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = jungle_stalker
+		localization = trait_jungle_stalker
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = reaver }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = reaver
+					trait:reaver = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = reaver
+		localization = trait_reaver
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = reckless }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = reckless
+					trait:reckless = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = reckless
+		localization = trait_reckless
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = holy_warrior }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = holy_warrior
+					trait:holy_warrior = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = holy_warrior
+		localization = trait_holy_warrior
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = open_terrain_expert }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = open_terrain_expert
+					trait:open_terrain_expert = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = open_terrain_expert
+		localization = trait_open_terrain_expert
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = rough_terrain_expert }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = rough_terrain_expert
+					trait:rough_terrain_expert = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = rough_terrain_expert
+		localization = trait_rough_terrain_expert
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = forest_fighter }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = forest_fighter
+					trait:forest_fighter = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = forest_fighter
+		localization = trait_forest_fighter
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = cautious_leader }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = cautious_leader
+					trait:cautious_leader = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = cautious_leader
+		localization = trait_cautious_leader
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = organizer }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = organizer
+					trait:organizer = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = organizer
+		localization = trait_organizer
+	}
+	send_option = {
+		is_shown = {
+			scope:actor = { has_trait = winter_soldier }
+		}
+		is_valid = {
+			scope:recipient = {
+				NOR = {
+					has_trait = winter_soldier
+					trait:winter_soldier = {
+						any_opposite_trait = {
+							scope:recipient = { has_trait = prev }
+						}
+					}
+				}
+			}
+		}
+		flag = winter_soldier
+		localization = trait_winter_soldier
+	}
+
+	send_options_exclusive = yes
+
+	on_send = {
+		switch = {#save which trait was chosen as scope:target_trait
+			trigger = yes
+			scope:logistician = {
+				trait:logistician = { save_scope_as = target_trait }
+			}
+			scope:military_engineer = {
+				trait:military_engineer = { save_scope_as = target_trait }
+			}
+			scope:aggressive_attacker = {
+				trait:aggressive_attacker = { save_scope_as = target_trait }
+			}
+			scope:unyielding_defender = {
+				trait:unyielding_defender = { save_scope_as = target_trait }
+			}
+			scope:forder = {
+				trait:forder = { save_scope_as = target_trait }
+			}
+			scope:flexible_leader = {
+				trait:flexible_leader = { save_scope_as = target_trait }
+			}
+			scope:desert_warrior = {
+				trait:desert_warrior = { save_scope_as = target_trait }
+			}
+			scope:jungle_stalker = {
+				trait:jungle_stalker = { save_scope_as = target_trait }
+			}
+			scope:reaver = {
+				trait:reaver = { save_scope_as = target_trait }
+			}
+			scope:reckless = {
+				trait:reckless = { save_scope_as = target_trait }
+			}
+			scope:holy_warrior = {
+				trait:holy_warrior = { save_scope_as = target_trait }
+			}
+			scope:open_terrain_expert = {
+				trait:open_terrain_expert = { save_scope_as = target_trait }
+			}
+			scope:rough_terrain_expert = {
+				trait:rough_terrain_expert = { save_scope_as = target_trait }
+			}
+			scope:forest_fighter = {
+				trait:forest_fighter = { save_scope_as = target_trait }
+			}
+			scope:cautious_leader = {
+				trait:cautious_leader = { save_scope_as = target_trait }
+			}
+			scope:organizer = {
+				trait:organizer = { save_scope_as = target_trait }
+			}
+			scope:winter_soldier = {
+				trait:winter_soldier = { save_scope_as = target_trait }
+			}
+			fallback = {
+				scope:actor = {
+					random_character_trait = {
+						limit = { has_trait_category = commander }
+						save_scope_as = target_trait
+					}
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			# Trait you're trying to make your ward gained is saved as scope:target_trait
+			trigger_event = mpo_interactions_events.0101
+			show_as_tooltip = {
+				add_stress = minor_stress_gain
+				add_opinion = {
+					target = scope:recipient
+					modifier = pleased_opinion
+					opinion = 20
+				}
+			}
+		}
+		scope:recipient = {
+			show_as_tooltip = {
+				switch = {#save which trait was chosen as scope:target_trait
+					trigger = yes
+					scope:logistician = {
+						trait:logistician = { save_scope_as = target_trait }
+					}
+					scope:military_engineer = {
+						trait:military_engineer = { save_scope_as = target_trait }
+					}
+					scope:aggressive_attacker = {
+						trait:aggressive_attacker = { save_scope_as = target_trait }
+					}
+					scope:unyielding_defender = {
+						trait:unyielding_defender = { save_scope_as = target_trait }
+					}
+					scope:forder = {
+						trait:forder = { save_scope_as = target_trait }
+					}
+					scope:flexible_leader = {
+						trait:flexible_leader = { save_scope_as = target_trait }
+					}
+					scope:desert_warrior = {
+						trait:desert_warrior = { save_scope_as = target_trait }
+					}
+					scope:jungle_stalker = {
+						trait:jungle_stalker = { save_scope_as = target_trait }
+					}
+					scope:reaver = {
+						trait:reaver = { save_scope_as = target_trait }
+					}
+					scope:reckless = {
+						trait:reckless = { save_scope_as = target_trait }
+					}
+					scope:holy_warrior = {
+						trait:holy_warrior = { save_scope_as = target_trait }
+					}
+					scope:open_terrain_expert = {
+						trait:open_terrain_expert = { save_scope_as = target_trait }
+					}
+					scope:rough_terrain_expert = {
+						trait:rough_terrain_expert = { save_scope_as = target_trait }
+					}
+					scope:forest_fighter = {
+						trait:forest_fighter = { save_scope_as = target_trait }
+					}
+					scope:cautious_leader = {
+						trait:cautious_leader = { save_scope_as = target_trait }
+					}
+					scope:organizer = {
+						trait:organizer = { save_scope_as = target_trait }
+					}
+					scope:winter_soldier = {
+						trait:winter_soldier = { save_scope_as = target_trait }
+					}
+				}
+				if = {
+					limit = { exists = scope:target_trait }
+					add_trait = scope:target_trait
+				}
+				add_opinion = {
+					target = scope:actor
+					modifier = admiration_opinion
+					opinion = 20
+				}
+			}
+		}
+	}
+
+	on_decline = {
+		scope:actor = {
+			# Trait you're trying to make your ward gained is saved as scope:target_trait
+			trigger_event = mpo_interactions_events.0102
+			show_as_tooltip = {
+				add_stress = medium_stress_gain
+				add_opinion = {
+					target = scope:recipient
+					modifier = disappointed_opinion
+					opinion = -20
+				}
+			}
+		}
+		scope:recipient = {
+			show_as_tooltip = {
+				add_opinion = {
+					target = scope:actor
+					modifier = confused_opinion
+					opinion = -20
+				}
+			}
+		}
+	}
+
+	auto_accept = no
+
+	ai_accept = {
+		base = 0 # Try to make it 0 for most interactions
+		opinion_modifier = { # Opinion Factor
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+
+		modifier = { # Perk boost
+			desc = influence_children_groomed_to_rule_perk_tt
+			trigger = {
+				scope:actor = { has_perk = groomed_to_rule_perk }
+			}
+			add = groomed_to_rule_value
+		}
+
+		modifier = { #more likely if you already have something in common
+			add = {
+				value = 5
+				if = {
+					limit = {
+						number_of_personality_traits_in_common = {
+							target = scope:recipient
+							value = 2
+						}
+					}
+					multiply = 2
+				}
+				else_if = {
+					limit = {
+						number_of_personality_traits_in_common = {
+							target = scope:recipient
+							value = 3
+						}
+					}
+					multiply = 3
+				}
+			}
+			number_of_personality_traits_in_common = {
+				target = scope:recipient
+				value >= 1
+			}
+			desc = we_are_alike_tt
+		}
+
+		modifier = { #less likely if you already have opposite traits
+			add = {
+				value = -5
+				if = {
+					limit = {
+						scope:recipient = {
+							number_of_opposing_personality_traits = {
+								target = scope:actor
+								value = 2
+							}
+						}
+					}
+					multiply = 2
+				}
+				else_if = {
+					limit = {
+						scope:recipient = {
+							number_of_opposing_personality_traits = {
+								target = scope:actor
+								value = 3
+							}
+						}
+					}
+					multiply = 3
+				}
+			}
+			scope:recipient = {
+				number_of_opposing_personality_traits = {
+					target = scope:actor
+					value >= 1
+				}
+			}
+			desc = we_are_NOT_alike_tt
+		}
+
+		modifier = { #adding your knowledge
+			add = {
+				value = scope:actor.martial
+				multiply = 0.5
+			}
+			desc = HAS_MARTIAL_SKILL_REASON
+		}
+
+		modifier = { #adding your fighting skills
+			add = {
+				value = scope:actor.prowess
+				multiply = 0.5
+			}
+			desc = HAS_PROWESS_SKILL_REASON
+		}
+
+		modifier = { #more likely with a Wet Nurse employed
+			exists = scope:actor.court_position:champion_court_position
+			add = 10
+			desc = HAS_CHAMPION_REASON
+		}
+
+		modifier = { #more likely if chosen trait is compatible with recipients childhood personality
+			add = 15
+			switch = {
+				trigger = yes
+				scope:logistician = {
+					scope:recipient = {
+						OR = {
+							has_trait = curious
+							has_trait = pensive
+						}
+					}
+				}
+				scope:military_engineer = {
+					scope:recipient = {
+						OR = {
+							has_trait = curious
+							has_trait = pensive
+						}
+					}
+				}
+				scope:aggressive_attacker = {
+					scope:recipient = {
+						OR = {
+							has_trait = bossy
+							has_trait = rowdy
+						}
+					}
+				}
+				scope:unyielding_defender = {
+					scope:recipient = {
+						OR = {
+							has_trait = bossy
+							has_trait = rowdy
+						}
+					}
+				}
+				scope:forder = {
+					scope:recipient = {
+						OR = {
+							has_trait = rowdy
+							has_trait = curious
+						}
+					}
+				}
+				scope:flexible_leader = {
+					scope:recipient = {
+						OR = {
+							has_trait = charming
+							has_trait = curious
+						}
+					}
+				}
+				scope:desert_warrior = {
+					scope:recipient = {
+						has_trait = rowdy
+					}
+				}
+				scope:jungle_stalker = {
+					scope:recipient = {
+						has_trait = rowdy
+					}
+				}
+				scope:reaver = {
+					scope:recipient = {
+						OR = {
+							has_trait = bossy
+							has_trait = rowdy
+						}
+					}
+				}
+				scope:reckless = {
+					scope:recipient = {
+						OR = {
+							has_trait = bossy
+							has_trait = rowdy
+						}
+					}
+				}
+				scope:holy_warrior = {
+					scope:recipient = {
+						has_trait = pensive
+					}
+				}
+				scope:open_terrain_expert = {
+					scope:recipient = {
+						has_trait = rowdy
+					}
+				}
+				scope:rough_terrain_expert = {
+					scope:recipient = {
+						has_trait = rowdy
+					}
+				}
+				scope:forest_fighter = {
+					scope:recipient = {
+						has_trait = rowdy
+					}
+				}
+				scope:cautious_leader = {
+					scope:recipient = {
+						has_trait = pensive
+					}
+				}
+				scope:organizer = {
+					scope:recipient = {
+						OR = {
+							has_trait = bossy
+							has_trait = charming
+						}
+					}
+				}
+				scope:winter_soldier = {
+					scope:recipient = {
+						has_trait = rowdy
+					}
+				}
+			}
+			desc = has_compatible_personality_tt
+		}
+
+		modifier = { #less likely if chosen trait is incompatible with recipients childhood personality
+			add = -15
+			switch = {
+				trigger = yes
+				scope:logistician = {
+					scope:recipient = {
+						NOR = {
+							has_trait = curious
+							has_trait = pensive
+						}
+					}
+				}
+				scope:military_engineer = {
+					scope:recipient = {
+						NOR = {
+							has_trait = curious
+							has_trait = pensive
+						}
+					}
+				}
+				scope:aggressive_attacker = {
+					scope:recipient = {
+						NOR = {
+							has_trait = bossy
+							has_trait = rowdy
+						}
+					}
+				}
+				scope:unyielding_defender = {
+					scope:recipient = {
+						NOR = {
+							has_trait = bossy
+							has_trait = rowdy
+						}
+					}
+				}
+				scope:forder = {
+					scope:recipient = {
+						NOR = {
+							has_trait = rowdy
+							has_trait = curious
+						}
+					}
+				}
+				scope:flexible_leader = {
+					scope:recipient = {
+						NOR = {
+							has_trait = charming
+							has_trait = curious
+						}
+					}
+				}
+				scope:desert_warrior = {
+					scope:recipient = {
+						NOT = { has_trait = rowdy }
+					}
+				}
+				scope:jungle_stalker = {
+					scope:recipient = {
+						NOT = { has_trait = rowdy }
+					}
+				}
+				scope:reaver = {
+					scope:recipient = {
+						NOR = {
+							has_trait = bossy
+							has_trait = rowdy
+						}
+					}
+				}
+				scope:reckless = {
+					scope:recipient = {
+						NOR = {
+							has_trait = bossy
+							has_trait = rowdy
+						}
+					}
+				}
+				scope:holy_warrior = {
+					scope:recipient = {
+						NOT = { has_trait = pensive }
+					}
+				}
+				scope:open_terrain_expert = {
+					scope:recipient = {
+						NOT = { has_trait = rowdy }
+					}
+				}
+				scope:rough_terrain_expert = {
+					scope:recipient = {
+						NOT = { has_trait = rowdy }
+					}
+				}
+				scope:forest_fighter = {
+					scope:recipient = {
+						NOT = { has_trait = rowdy }
+					}
+				}
+				scope:cautious_leader = {
+					scope:recipient = {
+						NOT = { has_trait = pensive }
+					}
+				}
+				scope:organizer = {
+					scope:recipient = {
+						NOR = {
+							has_trait = bossy
+							has_trait = charming
+						}
+					}
+				}
+				scope:winter_soldier = {
+					scope:recipient = {
+						NOT = { has_trait = rowdy }
+					}
+				}
+			}
+			desc = has_incompatible_personality_tt
+		}
+
+		modifier = { #more likely if actor is afraid of you
+			add = intimidated_halved_reason_value
+			scope:recipient = {
+				target_is_liege_or_above = scope:actor
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 1
+				}
+			}
+			desc = INTIMIDATED_REASON
+		}
+		modifier = { #more likely if actor is afraid of you
+			add = cowed_halved_reason_value
+			scope:recipient = {
+				target_is_liege_or_above = scope:actor
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 2
+				}
+			}
+			desc = COWED_REASON
+		}
+		modifier = { #less likely if recipient already has a commander trait
+			add = -50
+			scope:recipient = {
+				number_of_commander_traits >= 1
+			}
+			desc = has_commander_traits_already
+		}
+	}
+
+	# AI
+	ai_potential = {
+		any_relation = {
+			type = ward
+			count >= 1
+		}
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 72
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_will_do = {
+		base = -100
+		modifier = { # If the recipient is a player, do not bother sending
+			factor = 0
+			scope:recipient = {
+				is_ai = no
+			}
+		}
+		modifier = {
+			add = ai_honor
+		}
+		modifier = {
+			add = ai_energy
+		}
+		modifier = {
+			add = ai_sociability
+		}
+		modifier = {
+			add = ai_boldness
+		}
+	}
+}

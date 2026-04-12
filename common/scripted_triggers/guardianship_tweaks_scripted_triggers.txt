@@ -1,0 +1,44 @@
+﻿
+is_adult_age = {
+	age >= adulthood_start_age
+}
+
+is_studying_diplomacy = {
+	OR = {
+		has_focus = education_diplomacy
+		has_trait = education_focus_diplomacy
+	}
+}
+
+is_studying_martial = {
+	OR = {
+		has_focus = education_martial
+		has_trait = education_focus_martial
+	}
+}
+
+is_studying_stewardship = {
+	OR = {
+		has_focus = education_stewardship
+		has_trait = education_focus_stewardship
+	}
+}
+
+is_studying_intrigue = {
+	OR = {
+		has_focus = education_intrigue
+		has_trait = education_focus_intrigue
+	}
+}
+
+is_studying_learning = {
+	OR = {
+		has_focus = education_learning
+		has_trait = education_focus_learning
+	}
+}
+
+is_physically_able_adult_age = {
+	is_adult_age = no
+	is_physically_able = yes
+}

@@ -1,0 +1,189 @@
+﻿
+# add interactions to change focus (on top of the built-in system)
+# player characters can change focus of themselves or children (provided any are children)
+change_education_focus_interaction = {
+	category = interaction_category_friendly
+	common_interaction = no
+	icon = child
+
+	send_name = SEND_PROPOSAL
+	desc = change_education_focus_interaction_desc
+
+	redirect = {
+		if = {
+			limit = {
+				scope:actor = { is_ai = no }
+			}
+			scope:actor = {
+				# if the character performing the action is a child, set ourselves as the recipient
+				if = {
+					limit = {
+						is_adult_age = no
+						NOT = { exists = scope:recipient }
+					}
+					save_scope_as = recipient
+				}
+			}
+		}
+	}
+
+	prompt = CHANGE_EDUCATION_FOCUS_SELECT_CHILD
+
+	greeting = positive
+	notification_text = CHANGE_EDUUCATION_FOCUS_REQUEST
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		trigger_if = {
+			limit = { exists = scope:recipient }
+			scope:recipient = {
+				is_adult_age = no
+				OR = {
+					this = scope:actor
+					is_child_of = scope:actor
+				}
+			}
+		}
+	}
+
+	can_send = {
+		scope:recipient = {
+			OR = {
+				has_education_focus_trigger = no
+				AND = {
+					is_studying_diplomacy = yes
+					scope:set_education_focus_diplomacy = no
+				}
+				AND = {
+					is_studying_martial = yes
+					scope:set_education_focus_martial = no
+				}
+				AND = {
+					is_studying_stewardship = yes
+					scope:set_education_focus_stewardship = no
+				}
+				AND = {
+					is_studying_intrigue = yes
+					scope:set_education_focus_intrigue = no
+				}
+				AND = {
+					is_studying_learning = yes
+					scope:set_education_focus_learning = no
+				}
+			}
+		}
+	}
+	
+	send_option = {
+		starts_enabled = {
+			scope:recipient = {
+				OR = {
+					is_studying_diplomacy = yes
+					has_trait = curious
+				}
+			}
+		}
+
+		flag = set_education_focus_diplomacy
+	}
+	
+	send_option = {
+		starts_enabled = {
+			scope:recipient = {
+				OR = {
+					is_studying_martial = yes
+					has_trait = rowdy
+				}
+			}
+		}
+
+		flag = set_education_focus_martial
+	}
+	
+	send_option = {
+		starts_enabled = {
+			scope:recipient = {
+				OR = {
+					is_studying_stewardship = yes
+					has_trait = bossy
+				}
+			}
+		}
+
+		flag = set_education_focus_stewardship
+	}
+	
+	send_option = {
+		starts_enabled = {
+			scope:recipient = {
+				OR = {
+					is_studying_intrigue = yes
+					has_trait = charming
+				}
+			}
+		}
+
+		flag = set_education_focus_intrigue
+	}
+	
+	send_option = {
+		starts_enabled = {
+			scope:recipient = {
+				OR = {
+					is_studying_learning = yes
+					has_trait = pensive
+				}
+			}
+		}
+
+		flag = set_education_focus_learning
+	}
+
+	send_options_exclusive = yes
+
+	auto_accept = {
+		scope:recipient = {
+			is_ai = yes
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			send_interface_message = {
+				type = event_childhood_neutral
+				title = change_education_focus_interaction_notification
+				right_icon = scope:recipient
+				scope:recipient = {
+					if = {
+						limit = { scope:set_education_focus_diplomacy = yes }
+						set_education_focus_effect = { SKILL = diplomacy }
+					}
+					else_if = {
+						limit = { scope:set_education_focus_martial = yes }
+						set_education_focus_effect = { SKILL = martial }
+					}
+					else_if = {
+						limit = { scope:set_education_focus_stewardship = yes }
+						set_education_focus_effect = { SKILL = stewardship }
+					}
+					else_if = {
+						limit = { scope:set_education_focus_intrigue = yes }
+						set_education_focus_effect = { SKILL = intrigue }
+					}
+					else_if = {
+						limit = { scope:set_education_focus_learning = yes }
+						set_education_focus_effect = { SKILL = learning }
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = -100 # AI will never do this
+	}
+
+	ai_accept = {
+		base = 100 # AI will always accept this
+	}
+}

@@ -1,0 +1,20 @@
+﻿
+max_wards = {
+	categories = { guardianship_tweaks }
+	default = max_wards_two
+	max_wards_two = {}
+	max_wards_three = {}
+	max_wards_four = {}
+	max_wards_five = {}
+	max_wards_six = {}
+	max_wards_seven = {}
+	max_wards_eight = {}
+	max_wards_nine = {}
+	max_wards_ten = {}
+	max_wards_fifteen = {}
+	max_wards_twenty = {}
+	max_wards_twenty_five = {}
+	max_wards_fifty = {}
+	max_wards_seventy_five = {}
+	max_wards_one_hundred = {}
+}
