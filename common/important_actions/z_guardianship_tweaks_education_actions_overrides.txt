@@ -8,14 +8,14 @@
 					barony = {
 						holder = {
 							this != root
-							is_adult_age = yes
+							is_adult = yes
 							num_of_relation_ward < max_wards
 							save_temporary_scope_as = vassal
 						}
 					}
 				}
 				any_child = {
-					is_adult_age = no
+					is_adult = no
 					num_of_relation_guardian = 0
 				}
 			}
@@ -52,14 +52,14 @@ action_send_guardian_to_university = {
 					barony = {
 						holder = {
 							this != root
-							is_adult_age = no
+							is_adult = no
 							num_of_relation_guardian = 0
 							save_temporary_scope_as = vassal
 						}
 					}
 				}
 				any_courtier = {
-					is_adult_age = yes
+					is_adult = yes
 					num_of_relation_ward < max_wards
 				}
 			}
@@ -102,7 +102,7 @@ action_send_child_to_your_university = {
 					}
 				}
 				any_child = {
-					is_adult_age = no
+					is_adult = no
 					num_of_relation_guardian = 0
 				}
 			}
@@ -139,13 +139,13 @@ action_send_yourself_to_university = {
 					barony = {
 						holder = {
 							this = root
-							is_adult_age = no
+							is_adult = no
 							num_of_relation_guardian = 0
 						}
 					}
 				}
 				any_courtier = {
-					is_adult_age = yes
+					is_adult = yes
 					num_of_relation_ward < max_wards
 				}
 			}

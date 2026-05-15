@@ -24,7 +24,7 @@ educate_child_interaction = {
 				#If the character performing the action is a child, let's set ourselves as the ward
 				if = {
 					limit = {
-						is_adult_age = no
+						is_adult = no
 						is_physically_able = yes
 						num_of_relation_guardian = 0
 					}
@@ -33,7 +33,7 @@ educate_child_interaction = {
 				#If the character peforming the action is an adult, let's set ourselves as the guardian
 				else_if = {
 					limit = {
-						is_physically_able_adult_age = yes
+						is_physically_able_adult = yes
 						num_of_relation_ward < max_wards
 						scope:recipient != scope:secondary_recipient
 					}
@@ -43,7 +43,7 @@ educate_child_interaction = {
 				else = {
 					random_courtier = {
 						limit = {
-						is_physically_able_adult_age = yes
+							is_physically_able_adult = yes
 							num_of_relation_ward < max_wards
 						}
 						weight = {
@@ -95,7 +95,7 @@ educate_child_interaction = {
 			scope:recipient = {
 				if = {
 					limit = {
-						is_physically_able_adult_age = yes
+						is_physically_able_adult = yes
 						num_of_relation_ward < max_wards
 					}
 					save_scope_as = secondary_actor
@@ -122,14 +122,14 @@ educate_child_interaction = {
 		scope:actor = {
 			if = {
 				limit = {
-					is_physically_able_adult_age = yes
+					is_physically_able_adult = yes
 					num_of_relation_ward < max_wards
 				}
 				add_to_list = characters
 			}
 			every_courtier = {
 				limit = {
-					is_physically_able_adult_age = yes
+					is_physically_able_adult = yes
 					num_of_relation_ward < max_wards
 				}
 				add_to_list = characters
@@ -141,7 +141,7 @@ educate_child_interaction = {
 		scope:recipient = {
 			if = {
 				limit = {
-					is_adult_age = no
+					is_adult = no
 					is_physically_able = yes
 					num_of_relation_guardian = 0
 					trigger_if = {
@@ -166,8 +166,8 @@ educate_child_interaction = {
 			}
 			every_courtier = {
 				limit = {
-					is_adult_age = no
 					is_available_quick = {
+						adult = no
 						alive = yes
 						imprisoned = no
 						incapable = no
@@ -262,7 +262,7 @@ educate_child_interaction = {
 				exists = scope:secondary_actor
 			}
 			scope:secondary_actor = {
-				is_adult_age = yes
+				is_adult = yes
 				num_of_relation_ward < max_wards
 			}
 		}
@@ -271,7 +271,7 @@ educate_child_interaction = {
 				exists = scope:secondary_recipient
 			}
 			scope:secondary_recipient = {
-				is_adult_age = no
+				is_adult = no
 				num_of_relation_guardian = 0
 			}
 		}
@@ -326,13 +326,13 @@ educate_child_interaction = {
 			scope:actor = {
 				OR = {
 					any_courtier = {
-						is_adult_age = yes
+						is_adult = yes
 						num_of_relation_ward < max_wards
 						is_imprisoned = no
 						NOT = { has_trait = incapable }
 					}
 					AND = {
-						is_adult_age = yes
+						is_adult = yes
 						num_of_relation_ward < max_wards
 						is_imprisoned = no
 						NOT = { has_trait = incapable }
@@ -346,13 +346,13 @@ educate_child_interaction = {
 			scope:actor = {
 				OR = {
 					any_courtier = {
-						is_adult_age = no
+						is_adult = no
 						num_of_relation_guardian = 0
 						is_imprisoned = no
 						NOT = { has_trait = incapable }
 					}
 					AND = {
-						is_adult_age = no
+						is_adult = no
 						num_of_relation_guardian = 0
 						is_imprisoned = no
 						NOT = { has_trait = incapable }
@@ -548,14 +548,14 @@ educate_child_interaction = {
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_actor
-						scope:secondary_actor = { is_adult_age = no }
+						scope:secondary_actor = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_CULTURE_TT_TO_RECIPIENT
 				}
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_recipient
-						scope:secondary_recipient = { is_adult_age = no }
+						scope:secondary_recipient = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_CULTURE_TT_TO_ACTOR
 				}
@@ -575,14 +575,14 @@ educate_child_interaction = {
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_actor
-						scope:secondary_actor = { is_adult_age = no }
+						scope:secondary_actor = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_FAITH_TT_TO_RECIPIENT
 				}
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_recipient
-						scope:secondary_recipient = { is_adult_age = no }
+						scope:secondary_recipient = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_FAITH_TT_TO_ACTOR
 				}
@@ -649,12 +649,12 @@ educate_child_interaction = {
 	ai_potential = {
 		OR = {
 			AND = {
-				is_adult_age = no
+				is_adult = no
 				is_physically_able = yes
 				num_of_relation_guardian = 0
 			}
 			any_courtier = {
-				is_adult_age = no
+				is_adult = no
 				is_physically_able = yes
 				num_of_relation_guardian = 0
 				is_close_family_of = root
@@ -832,7 +832,7 @@ offer_ward_interaction = {
 		scope:actor = {
 			if = {
 				limit = {
-					is_adult_age = no
+					is_adult = no
 					is_physically_able = yes
 					NOT = {
 						any_relation = {
@@ -847,7 +847,7 @@ offer_ward_interaction = {
 			}
 			every_courtier = {
 				limit = {
-					is_adult_age = no
+					is_adult = no
 					is_physically_able = yes
 					NOT = {
 						any_relation = {
@@ -862,7 +862,7 @@ offer_ward_interaction = {
 			}
 			every_courtier_away = {
 				limit = {
-					is_adult_age = no
+					is_adult = no
 					is_physically_able = yes
 					NOT = {
 						any_relation = {
@@ -882,14 +882,14 @@ offer_ward_interaction = {
 		scope:recipient = {
 			if = {
 				limit = {
-					is_adult_age = yes
+					is_adult = yes
 					num_of_relation_ward < max_wards
 				}
 				add_to_list = characters
 			}
 			every_courtier = {
 				limit = {
-					is_adult_age = yes
+					is_adult = yes
 					num_of_relation_ward < max_wards
 					NOR = {
 						is_theocratic_lessee = yes
@@ -948,7 +948,7 @@ offer_ward_interaction = {
 				trigger = {
 					exists = scope:secondary_actor
 					scope:secondary_actor = {
-						is_adult_age = no
+						is_adult = no
 					}
 				}
 				desc = EDUCATE_SELECT_THEIR_GUARDIAN
@@ -968,7 +968,7 @@ offer_ward_interaction = {
 				exists = scope:secondary_recipient
 			}
 			scope:secondary_recipient = {
-				is_adult_age = yes
+				is_adult = yes
 				NOR = {
 					is_theocratic_lessee = yes
 					is_consort_of = scope:recipient
@@ -994,11 +994,11 @@ offer_ward_interaction = {
 			scope:recipient = {
 				OR = {
 					AND = {
-						is_adult_age = yes
+						is_adult = yes
 						num_of_relation_ward < max_wards
 					}
 					any_courtier = {
-						is_adult_age = yes
+						is_adult = yes
 						num_of_relation_ward < max_wards
 					}
 				}
@@ -1010,7 +1010,7 @@ offer_ward_interaction = {
 			scope:actor = {
 				OR = {
 					any_courtier = {
-						is_adult_age = no
+						is_adult = no
 						is_physically_able = yes
 						NOR = {
 							any_relation = {
@@ -1027,7 +1027,7 @@ offer_ward_interaction = {
 						}
 					}
 					AND = {
-						is_adult_age = no
+						is_adult = no
 						is_physically_able = yes
 						NOR = {
 							any_relation = {
@@ -1340,7 +1340,7 @@ offer_ward_interaction = {
 		modifier = {
 			add = 200
 			scope:secondary_actor = {
-				is_adult_age = no
+				is_adult = no
 				is_child_of = scope:actor
 			}
 			desc = AI_YOUR_OWN_CHILD
@@ -1355,7 +1355,7 @@ offer_ward_interaction = {
 		modifier = {
 			add = 200
 			scope:secondary_actor = {
-				is_adult_age = no
+				is_adult = no
 				NOT = { is_child_of = scope:actor }
 				is_courtier_of = scope:actor
 			}
@@ -1389,7 +1389,7 @@ offer_ward_interaction = {
 			add = 100
 			scope:secondary_actor = {
 				is_child_of = scope:recipient
-				is_adult_age = no
+				is_adult = no
 			}
 			desc = AI_MY_CHILD
 		}
@@ -1399,7 +1399,7 @@ offer_ward_interaction = {
 			add = 100
 			exists = scope:secondary_recipient
 			scope:secondary_actor = {
-				is_adult_age = no
+				is_adult = no
 				is_child_of = scope:secondary_recipient
 			}
 			desc = AI_MY_CHILD
@@ -1804,14 +1804,14 @@ offer_ward_interaction = {
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_actor
-						scope:secondary_actor = { is_adult_age = no }
+						scope:secondary_actor = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_CULTURE_TT_TO_RECIPIENT
 				}
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_recipient
-						scope:secondary_recipient = { is_adult_age = no }
+						scope:secondary_recipient = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_CULTURE_TT_TO_ACTOR
 				}
@@ -1831,14 +1831,14 @@ offer_ward_interaction = {
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_actor
-						scope:secondary_actor = { is_adult_age = no }
+						scope:secondary_actor = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_FAITH_TT_TO_RECIPIENT
 				}
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_recipient
-						scope:secondary_recipient = { is_adult_age = no }
+						scope:secondary_recipient = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_FAITH_TT_TO_ACTOR
 				}
@@ -1917,7 +1917,7 @@ offer_ward_interaction = {
 
 	ai_potential = {
 		any_courtier = {
-			is_adult_age = no
+			is_adult = no
 			is_physically_able = yes
 			is_child_of = root
 			num_of_relation_guardian = 0
@@ -2085,7 +2085,7 @@ offer_guardianship_interaction = {
 					}
 					if = {
 						limit = {
-							is_adult_age = no
+							is_adult = no
 							#num_of_relation_guardian = 0
 						}
 						save_scope_as = secondary_recipient
@@ -2097,7 +2097,7 @@ offer_guardianship_interaction = {
 				else_if = {
 					limit = {
 						is_ruler = yes
-						is_adult_age = no
+						is_adult = no
 					}
 					save_scope_as = recipient
 					save_scope_as = secondary_recipient
@@ -2110,7 +2110,7 @@ offer_guardianship_interaction = {
 		scope:actor = {
 			if = {
 				limit = {
-					is_adult_age = yes
+					is_adult = yes
 					num_of_relation_ward < max_wards
 					bp2_valid_for_standard_interactions_trigger = yes
 					is_hostage = no
@@ -2119,7 +2119,7 @@ offer_guardianship_interaction = {
 			}
 			every_courtier = {
 				limit = {
-					is_adult_age = yes
+					is_adult = yes
 					num_of_relation_ward < max_wards
 					NOR = {
 						is_theocratic_lessee = yes
@@ -2223,7 +2223,7 @@ offer_guardianship_interaction = {
 			limit = {
 				exists = scope:secondary_recipient
 			}
-			scope:secondary_recipient = { is_adult_age = no }
+			scope:secondary_recipient = { is_adult = no }
 		}
 		trigger_if = {
 			limit = {
@@ -2244,11 +2244,11 @@ offer_guardianship_interaction = {
 			scope:recipient = {
 				OR = {
 					any_courtier = {
-						is_adult_age = no
+						is_adult = no
 						#num_of_relation_guardian = 0
 					}
 					AND = {
-						is_adult_age = no
+						is_adult = no
 						#num_of_relation_guardian = 0
 					}
 				}
@@ -2260,11 +2260,11 @@ offer_guardianship_interaction = {
 			scope:recipient = {
 				OR = {
 					any_courtier = {
-						is_adult_age = yes
+						is_adult = yes
 						num_of_relation_ward < max_wards
 					}
 					AND = {
-						is_adult_age = yes
+						is_adult = yes
 						num_of_relation_ward < max_wards
 					}
 				}
@@ -2538,7 +2538,7 @@ offer_guardianship_interaction = {
 		modifier = {
 			add = 100
 			scope:secondary_recipient ?= {
-				is_adult_age = no
+				is_adult = no
 				is_child_of = scope:secondary_actor
 			}
 			desc = AI_GUARDIANS_OWN_CHILD
@@ -3010,14 +3010,14 @@ offer_guardianship_interaction = {
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_actor
-						scope:secondary_actor = { is_adult_age = no }
+						scope:secondary_actor = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_CULTURE_TT_TO_RECIPIENT
 				}
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_recipient
-						scope:secondary_recipient = { is_adult_age = no }
+						scope:secondary_recipient = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_CULTURE_TT_TO_ACTOR
 				}
@@ -3037,14 +3037,14 @@ offer_guardianship_interaction = {
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_actor
-						scope:secondary_actor = { is_adult_age = no }
+						scope:secondary_actor = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_FAITH_TT_TO_RECIPIENT
 				}
 				triggered_desc = {
 					trigger = {
 						exists = scope:secondary_recipient
-						scope:secondary_recipient = { is_adult_age = no }
+						scope:secondary_recipient = { is_adult = no }
 					}
 					desc = EDUCATE_CHILD_OPTION_CONVERT_FAITH_TT_TO_ACTOR
 				}
@@ -3280,7 +3280,7 @@ remove_guardian_interaction = {
 		scope:recipient = {
 			#RECIPIENT = GUARDIAN
 			trigger_if = {
-				limit = { scope:recipient = { is_adult_age = yes } }
+				limit = { scope:recipient = { is_adult = yes } }
 
 				#Diplo availability/not imprisoned
 
@@ -3332,7 +3332,7 @@ remove_guardian_interaction = {
 	on_accept = {
 		#Save guardian scope
 		if = {
-			limit = { scope:recipient = { is_adult_age = yes } }
+			limit = { scope:recipient = { is_adult = yes } }
 			scope:recipient = {
 				save_scope_as = guardian
 			}
@@ -3633,7 +3633,7 @@ make_child_learn_language_interaction = {
 		scope:actor = {
 			if = {
 				limit = {
-					is_physically_able_adult_age = yes
+					is_physically_able_adult = yes
 					exists = scope:secondary_recipient
 					scope:secondary_recipient = {
 						can_start_scheme = { type = learn_language target_character = prev }
@@ -3643,7 +3643,7 @@ make_child_learn_language_interaction = {
 			}
 			every_courtier = {
 				limit = {
-					is_physically_able_adult_age = yes
+					is_physically_able_adult = yes
 					exists = scope:secondary_recipient
 					scope:secondary_recipient = {
 						can_start_scheme = { type = learn_language target_character = prev }
@@ -3653,7 +3653,7 @@ make_child_learn_language_interaction = {
 			}
 			every_vassal = {
 				limit = {
-					is_physically_able_adult_age = yes
+					is_physically_able_adult = yes
 					exists = scope:secondary_recipient
 					scope:secondary_recipient = {
 						can_start_scheme = { type = learn_language target_character = prev }
@@ -3669,13 +3669,13 @@ make_child_learn_language_interaction = {
 				}
 				every_courtier = {
 					limit = {
-						is_physically_able_adult_age = yes
+						is_physically_able_adult = yes
 					}
 					add_to_list = characters
 				}
 				every_vassal = {
 					limit = {
-						is_physically_able_adult_age = yes
+						is_physically_able_adult = yes
 					}
 					add_to_list = characters
 				}
@@ -3687,7 +3687,7 @@ make_child_learn_language_interaction = {
 		scope:recipient = {
 			every_courtier = {
 				limit = {
-					is_adult_age = no
+					is_adult = no
 					is_physically_able = yes
 					age >= 6
 					is_close_or_extended_family_of = scope:actor
@@ -3717,7 +3717,7 @@ make_child_learn_language_interaction = {
 				exists = scope:secondary_recipient
 			}
 			scope:secondary_recipient = {
-				is_adult_age = no
+				is_adult = no
 				is_ai = yes
 			}
 		}
@@ -3746,7 +3746,7 @@ make_child_learn_language_interaction = {
 				exists = scope:secondary_recipient
 			}
 			scope:secondary_recipient = {
-				is_adult_age = no
+				is_adult = no
 				is_physically_able = yes
 				age >= 6
 				is_close_or_extended_family_of = scope:actor
